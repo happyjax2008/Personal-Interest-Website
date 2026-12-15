@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Border</title>
+</head>
+<body>
+    <div class="border-layout">
+  <header class="north">
+    <h1>All About ESports</h1>
+    <p>Welcome to the world of competitive gaming!</p>
+    <a href="about.html">About</a>
+    <a href="gameinfo.html">Game Information</a>
+    <a href="schedule.html">Schedule</a>
+    <a href="contact.html">Contact</a>
+  </header>
+  <aside class="west">Left Sidebar (West)</aside>
+  <main class="center">
+      <img src="images/arena competition.jpg" alt="ESports Image" width="600">
+  </main>
+  <aside class="east">Right Sidebar (East)</aside>
+  <footer class="south">Footer (South)</footer>
+</div>
+
+<style>
+  .border-layout {
+    display: grid;
+    min-height: 100vh;
+    /* Left sidebar (200px), flexible center (1fr), right sidebar (200px) */
+    grid-template-columns: 200px 1fr 200px;
+    /* Header auto-sizes, center fills remaining space, footer auto-sizes */
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+      "north north north"
+      "west  center east"
+      "south south south";
+    gap: 10px;
+  }
+
+  .north  { grid-area: north; background: #e2e8f0; }
+  .west   { grid-area: west; background: #cbd5e1; }
+  .center { grid-area: center; background: #f8fafc; }
+  .east   { grid-area: east; background: #cbd5e1; }
+  .south  { grid-area: south; background: #e2e8f0; }
+</style>
+</body>
+</html>
